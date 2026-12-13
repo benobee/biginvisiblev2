@@ -23,6 +23,18 @@ export default {
         'gray-light': '#F5F7FA',
         'gray-medium': '#4A5568',
         'gray-border': '#E2E8F0',
+
+        // Client portal (/login, /portal, /admin). See src/styles/portal.css.
+        portal: {
+          navy: '#051922',
+          crimson: '#E8174A',
+          'crimson-dark': '#C9123F',
+          pink: '#FF2255',
+          page: '#F5F6F8',
+          surface: '#FFFFFF',
+          muted: '#5B5F66',
+          border: '#E3E5E9',
+        },
       },
       fontFamily: {
         primary: [
