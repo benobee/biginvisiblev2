@@ -23,8 +23,8 @@ export default defineConfig({
       customPages: statisticUrls,
       // Exclude specific pages if needed
       filter: (page) => {
-        // Exclude the editor page and API routes from sitemap
-        return !page.includes('/editor') && !page.includes('/api/');
+        // Exclude the editor page, API routes and the client portal from sitemap
+        return !page.includes('/editor') && !page.includes('/api/') && !/\/(login|portal|admin)(\/|$)/.test(new URL(page).pathname);
       }
     })
   ],

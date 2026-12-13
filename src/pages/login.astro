@@ -1,0 +1,17 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import LoginForm from '../components/portal/LoginForm';
+
+export const prerender = false;
+
+// src/middleware.ts has already sent signed-in people on to the portal.
+const params = Astro.url.searchParams;
+const email = params.get('email')?.slice(0, 320) ?? '';
+const code = /^\d{6}$/.test(params.get('code') ?? '') ? (params.get('code') as string) : '';
+const nextParam = params.get('next');
+const next = nextParam && /^\/(portal|admin)(\/|$)/.test(nextParam) && !nextParam.startsWith('//') ? nextParam : '/portal';
+---
+
+<PortalLayout title="Sign in">
+  <LoginForm client:load initialEmail={email} initialCode={code} next={next} />
+</PortalLayout>

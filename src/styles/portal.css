@@ -1,0 +1,21 @@
+/*
+ * Client portal styles (/login, /portal, /admin). Loaded only by
+ * PortalLayout, so the marketing site's styles are untouched.
+ * Colors live in tailwind.config.js under `portal`.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #F5F6F8;
+  color: #051922;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
